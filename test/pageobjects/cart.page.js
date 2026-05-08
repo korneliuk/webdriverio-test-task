@@ -1,9 +1,8 @@
-import { $ } from '@wdio/globals'
 import { Page } from './page.js';
 import { InventoryList } from '../components/inventoryList.js';
-import { CheckoutPage } from './checkout.page.js';
+import checkoutPage from './checkout.page.js';
 
-export class CartPage extends Page {
+class CartPage extends Page {
 
     get inventoryList () {
         return new InventoryList($('[data-test="cart-list"]'))
@@ -23,6 +22,11 @@ export class CartPage extends Page {
 
     async checkout() {
         await this.checkoutButton.click()
-        return new CheckoutPage()
+    }
+
+    async clickRemoveItem() {
+        await this.removeItemButton.click()
     }
 }
+
+export default new CartPage()

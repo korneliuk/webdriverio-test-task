@@ -1,10 +1,9 @@
-import { $ } from '@wdio/globals'
 import { Page } from './page.js';
 import { PrimaryHeader } from '../components/primaryHeader.js'
 import { InventoryList } from '../components/inventoryList.js';
 import { SortingOption } from '../enums/sortingOption.js';
 
-export class InventoryPage extends Page {
+class InventoryPage extends Page {
 
     get primaryHeader() {
         return new PrimaryHeader()
@@ -32,3 +31,5 @@ export class InventoryPage extends Page {
         return super.open('inventory.html')
     }
 }
+
+export default new InventoryPage()

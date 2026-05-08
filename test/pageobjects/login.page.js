@@ -1,33 +1,45 @@
-import { $ } from '@wdio/globals'
 import { Page } from './page.js';
-import { InventoryPage } from './inventory.page.js'
+import inventoryPage from './inventory.page.js';
 
-export class LoginPage extends Page {
+class LoginPage extends Page {
 
-    get usernameInput () {
+    get usernameInput() {
         return $('#user-name')
     }
 
-    get passwordInput () {
+    get passwordInput() {
         return $('#password')
     }
 
-    get loginButton () {
+    get loginButton() {
         return $('#login-button')
     }
 
-    get errorIcons () {
+    get errorIcons() {
         return $$('svg[data-icon="times-circle"]')
     }
 
-    get errorMessage () {
+    get errorMessage() {
         return $('[data-test="error"]')
     }
 
-    async login (username, password) {
+    async login(username, password) {
         await this.usernameInput.setValue(username)
         await this.passwordInput.setValue(password)
         await this.loginButton.click()
-        return new InventoryPage()
+    }
+
+    async getUsername() {
+        return this.usernameInput.getValue()
+    }
+
+    async getPassword() {
+        return this.passwordInput.getValue()
+    }
+
+    async getErrorMessage() {
+        return this.errorMessage.getText()
     }
 }
+
+export default new LoginPage()

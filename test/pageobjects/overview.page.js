@@ -1,9 +1,8 @@
-import { $ } from '@wdio/globals'
 import { Page } from './page.js';
 import { InventoryList } from '../components/inventoryList.js';
-import { CheckoutCompletePage } from './checkoutComplete.page.js';
+import checkoutCompletePage from './checkoutComplete.page.js';
 
-export class OverviewPage extends Page {
+class OverviewPage extends Page {
 
     get inventoryList() {
         return new InventoryList($('[data-test="cart-list"]'))
@@ -19,6 +18,11 @@ export class OverviewPage extends Page {
 
     async clickFinish() {
         await this.finishButton.click()
-        return new CheckoutCompletePage()
+    }
+
+    async getSubtotal() {
+        return this.subtotalLabel.getText()
     }
 }
+
+export default new OverviewPage()

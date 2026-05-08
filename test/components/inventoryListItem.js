@@ -1,4 +1,3 @@
-import { $ } from '@wdio/globals'
 import { Component } from "./component"
 
 export class InventoryListItem extends Component {

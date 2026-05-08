@@ -1,8 +1,7 @@
-import { $ } from '@wdio/globals'
 import { Page } from './page.js';
-import { OverviewPage } from './overview.page.js';
+import overviewPage from './overview.page.js';
 
-export class CheckoutPage extends Page {
+class CheckoutPage extends Page {
 
     get firstNameInput () {
         return $('[data-test="firstName"]')
@@ -28,6 +27,7 @@ export class CheckoutPage extends Page {
 
     async clickContinue() {
         await this.continueInput.click()
-        return new OverviewPage()
     }
 }
+
+export default new CheckoutPage()

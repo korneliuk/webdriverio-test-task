@@ -1,8 +1,7 @@
-import { $ } from '@wdio/globals'
 import { Page } from './page.js';
-import { InventoryPage } from './inventory.page.js';
+import inventoryPage from './inventory.page.js';
 
-export class CheckoutCompletePage extends Page {
+class CheckoutCompletePage extends Page {
 
     get completeHeader () {
         return $('[data-test="complete-header"]')
@@ -14,6 +13,7 @@ export class CheckoutCompletePage extends Page {
 
     async clickBackHomeButton() {
         await this.backHomeButton.click()
-        return new InventoryPage()
     }
 }
+
+export default new CheckoutCompletePage()

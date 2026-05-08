@@ -1,7 +1,6 @@
-import { $ } from '@wdio/globals'
 import { Component } from "./component"
 import { SidebarMenu } from "./sidebarMenu"
-import { CartPage } from '../pageobjects/cart.page'
+import cartPage from '../pageobjects/cart.page.js';
 
 export class PrimaryHeader extends Component {
 
@@ -32,6 +31,13 @@ export class PrimaryHeader extends Component {
 
     async openShoppingCart () {
         await this.shoppingCartLink.click()
-        return new CartPage()
+        return cartPage
+    }
+
+    async getShoppingCartBadgeCount() {
+        if (await this.shoppingCartBadge.isExisting()) {
+            return await this.shoppingCartBadge.getText()
+        }
+        return ''
     }
 }

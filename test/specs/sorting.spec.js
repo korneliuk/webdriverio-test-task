@@ -1,12 +1,9 @@
-import { browser, expect } from '@wdio/globals'
-import { LoginPage } from '../pageobjects/login.page.js'
-import { InventoryPage } from '../pageobjects/inventory.page.js'
+import loginPage from '../pageobjects/login.page.js'
+import inventoryPage from '../pageobjects/inventory.page.js'
 import { SortingOption } from '../enums/sortingOption.js'
 import { sortAlphabeticallyDESC, sortAlphabeticallyASC, sortByPriceASC, sortByPriceDESC } from '../utils/array.util.js'
 
 describe('Sorting', () => {
-
-    let inventoryPage
 
     const dataProvider = [
         {
@@ -35,14 +32,13 @@ describe('Sorting', () => {
         }
     ]
 
-    dataProvider.forEach(({ name, option, getter, sorter }) => {
-        beforeEach(async () => {
-            const loginPage = new LoginPage()
-            await loginPage.open()
-            inventoryPage = await loginPage.login('standard_user', 'secret_sauce')
-        })
+    beforeEach(async () => {
+        await loginPage.open()
+        await loginPage.login('standard_user', 'secret_sauce')
+    })
 
-        it(`should be sorted by ${name}`, async () => {
+    it('should sort products correctly', async () => {
+        for (const { name, option, getter, sorter } of dataProvider) {
             const values = await getter(inventoryPage)
             const expected = sorter(values)
 
@@ -50,6 +46,6 @@ describe('Sorting', () => {
 
             const actual = await getter(inventoryPage)
             expect(actual).toEqual(expected)
-        })
+        }
     })
 })

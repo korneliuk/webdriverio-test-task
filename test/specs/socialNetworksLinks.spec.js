@@ -1,11 +1,8 @@
-import { browser, expect } from '@wdio/globals'
-import { LoginPage } from '../pageobjects/login.page.js'
-import { InventoryPage } from '../pageobjects/inventory.page.js'
+import loginPage from '../pageobjects/login.page.js'
+import inventoryPage from '../pageobjects/inventory.page.js'
 import { SocialNetworkLink } from '../enums/socialNetworkLink.js'
 
 describe('Social Networks Links', () => {
-
-    let inventoryPage
 
     const dataProvider = [
         {
@@ -22,19 +19,20 @@ describe('Social Networks Links', () => {
         }
     ]
 
-    dataProvider.forEach(({ link, url }) => {
-        beforeEach(async () => {
-            const loginPage = new LoginPage()
-            await loginPage.open()
-            inventoryPage = await loginPage.login('standard_user', 'secret_sauce')
-        })
+    beforeEach(async () => {
+        await loginPage.open()
+        await loginPage.login('standard_user', 'secret_sauce')
+    })
 
-        it(`should navigate to ${link} when clicked`, async () => {
+    it('should navigate to social network links correctly', async () => {
+        for (const { link, url } of dataProvider) {
             await inventoryPage.clickOnSocialNetworkLink(link)
             await browser.switchWindow(url)
-            
+
             await expect(browser).toHaveUrl(url)
             await expect(browser).toHaveTitle(expect.stringContaining('Sauce Labs'))
-        })
+            await browser.closeWindow()
+            await browser.switchWindow('Swag Labs')
+        }
     })
 })

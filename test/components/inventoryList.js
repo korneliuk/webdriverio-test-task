@@ -1,4 +1,3 @@
-import { $ } from '@wdio/globals'
 import { Component } from "./component"
 import { InventoryListItem } from './inventoryListItem'
 
